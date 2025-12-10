@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: python_web_app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app  # Для зручності розробки (можна прибрати в продакшені)
+
+  mongo:
+    image: mongo:latest
+    container_name: mongodb_container
+    ports:
+      - "27017:27017" # Опціонально, якщо хочете перевіряти БД через Compass/CLI з хоста
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
